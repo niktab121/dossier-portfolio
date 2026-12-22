@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05070F;
+  --foreground: #E8EDF8;
+  --card: #0A101F;
+  --card-border: #1C2740;
+  --primary: #3563EE;
+  --accent: #7A9BFF;
+  --muted: #8A94AB;
+  --muted-dark: #545D74;
+  --success: #6CC59B;
+  --scrollbar-thumb: #1C2740;
+  --scrollbar-track: #05070F;
+  --grid-color: rgba(53, 99, 238, 0.07);
+  --glow-color: rgba(53, 99, 238, 0.20);
+  --stamp-color: rgba(53, 99, 238, 0.9);
+  --stamp-ink: #3563EE;
+  --rule-color: rgba(232, 237, 248, 0.06);
+}
+
+.light {
+  --background: #F5F7FC;
+  --foreground: #141B2D;
+  --card: #FDFEFF;
+  --card-border: #DBE1EF;
+  --primary: #1740A0;
+  --accent: #2B55C7;
+  --muted: #5A6379;
+  --muted-dark: #98A1B4;
+  --success: #2F7A5E;
+  --scrollbar-thumb: #D4DAE8;
+  --scrollbar-track: #F5F7FC;
+  --grid-color: rgba(23, 64, 160, 0.07);
+  --glow-color: rgba(23, 64, 160, 0.10);
+  --stamp-color: rgba(23, 64, 160, 0.78);
+  --stamp-ink: #1740A0;
+  --rule-color: rgba(20, 27, 45, 0.08);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+  --color-success: var(--success);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar styling */
+:root {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+}
+
+/* Focus visibility (a11y) */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ::selection */
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Archival background: ruled dossier lines */
+.grid-bg {
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+}
+
+.glow-overlay {
+  background: radial-gradient(circle 800px at 50% -200px, var(--glow-color), transparent 80%);
+}
+
+/* Subtle horizontal ruling lines, as on a case-work sheet */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--rule-color) 31px,
+    var(--rule-color) 32px
+  );
+}
+
+/* Typewriter caret */
+.caret::after {
+  content: "▌";
+  margin-left: 2px;
+  color: var(--primary);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+/* Rubber-stamp appear: weighty "clank" */
+@keyframes stamp-clank {
+  0% { transform: translateY(-8px) scale(1.8) rotate(-14deg); opacity: 0; filter: blur(4px); }
+  60% { transform: translateY(0) scale(0.94) rotate(-2deg); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scale(1) rotate(-3deg); opacity: 0.9; filter: blur(0); }
+}
+
+/* Vertical sweep scanline */
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--stamp-ink), transparent);
+  opacity: 0.55;
+  will-change: top;
+  animation: scan-sweep 3.6s linear infinite;
+}
+@keyframes scan-sweep {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* Slow shimmer on live indicators */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Dossier meta strip (mono uppercase label) */
+.meta-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Rubber-stamp effect */
+.stamp {
+  animation: stamp-clank 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stamp-ink);
+  border: 1.5px solid var(--stamp-ink);
+  border-radius: 3px;
+  transform: rotate(-3deg);
+  opacity: 0.9;
+  box-shadow:
+    inset 0 0 0 0 transparent,
+    0 0 0 0 transparent;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,0.04), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(255,255,255,0.06), transparent 40%);
+}
+
+/* Binder punch holes */
+.punch {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  border: 1px solid var(--card-border);
+  background: var(--background);
+  flex-shrink: 0;
+}
+
+/* Slight noise texture for dry-paper feel */
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Diversified border radius on containers */
+.dossier-card {
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  border-radius: 6px;
+}
+
+/* Cursor spotlight on cards */
+.spotlight-card .halo {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.spotlight-card:hover .halo {
+  opacity: 1;
+}
+/* ===== Markdown rendering (writeups) ===== */
+.prose pre {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  padding: 1rem 1rem 1rem 0.5rem;
+  background-color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 1.25rem 0;
+}
+
+.prose pre code {
+  display: grid;
+  counter-reset: line;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: var(--shiki-dark, var(--foreground));
+}
+
+.light .prose pre code {
+  color: var(--shiki-light, var(--foreground));
+}
+
+.prose pre code [data-line] {
+  counter-increment: line;
+  padding-left: 0.5rem;
+  border-left: 2px solid transparent;
+}
+
+.prose pre code [data-line]::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--muted-dark);
+  user-select: none;
+  font-size: 0.75rem;
+}
+
+.prose pre code span {
+  color: var(--shiki-dark);
+}
+
+.light .prose pre code span {
+  color: var(--shiki-light);
+}
+
+/* Language label */
+.prose pre[data-language]::before {
+  content: attr(data-language);
+  display: block;
+  margin: -1rem -1rem 0.75rem -0.5rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--background) 60%, transparent);
+  border-bottom: 1px solid var(--card-border);
+}
+
+/* Terminal distinction */
+.prose pre[data-language="bash"]::before,
+.prose pre[data-language="sh"]::before,
+.prose pre[data-language="shell"]::before,
+.prose pre[data-language="zsh"]::before,
+.prose pre[data-language="console"]::before,
+.prose pre[data-language="terminal"]::before {
+  content: "terminal";
+  color: var(--success);
+}
+
+/* Inline code */
+.prose :not(pre) > code {
+  background: color-mix(in srgb, var(--primary) 12%, var(--card));
+  color: var(--accent);
+  border: 1px solid var(--card-border);
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.9em;
+  font-family: var(--font-mono);
+}
+
+/* Tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+.prose thead {
+  background: var(--card);
+}
+
+.prose th, .prose td {
+  border: 1px solid var(--card-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.prose th {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Blockquotes */
+.prose blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 1.25rem 0;
+}
+
+/* Images responsive */
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--card-border);
+}
+
+/* Headings spacing */
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: 6rem;
+}
+
+/* KaTeX */
+.prose .katex {
+  font-size: 1.05em;
+}
+
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+/* Mermaid */
+.prose pre[data-language="mermaid"] {
+  background: var(--card);
+}

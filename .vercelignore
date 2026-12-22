@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+build
+temp-app
+.git
+.vercel
+.env*
+private
+*.pem
+*.tsbuildinfo
+.DS_Store
+tests
